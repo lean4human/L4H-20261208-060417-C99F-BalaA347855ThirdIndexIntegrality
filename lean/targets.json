@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-060417-C99F-BalaA347855ThirdIndexIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer \\(n\\), define the real number\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\,\\frac{\\Gamma(1+n/3)}{\\Gamma(1+4n/3)}\n\\]\nIs \\(a(n)\\) an integer for every \\(n\\geq 0\\)?",
+          "title": "Bala’s integrality conjecture for the Gamma-defined sequence A347855",
+          "value": "The conjecture extends integrality from indices divisible by three, where the ratio is an ordinary integral factorial ratio, to every index of the Gamma-defined sequence."
+        },
+        "zh": {
+          "statement": "对每个非负整数 \\(n\\)，定义实数\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\,\\frac{\\Gamma(1+n/3)}{\\Gamma(1+4n/3)}\n\\]\n是否对所有 \\(n\\geq 0\\)，\\(a(n)\\) 都是整数？",
+          "title": "Bala 关于 Gamma 函数定义的 A347855 数列的整性猜想",
+          "value": "当下标是 3 的倍数时，公式化为已知的整数阶乘比。这条猜想将整性扩展到 Gamma 函数所定义数列的全部下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "Bala (2016), Page 5, the second ratio u(n/3) in the final display, for u_n([12,1],[6,4,3]). The Gamma convention is stated after (2) on p. 1. A347855, %N (defining ratio), %C (Gamma convention and whole-sequence integrality conjecture), %O (offset 0), and %A (Peter Bala, 17 September 2021).",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in 2016 and recorded it as OEIS A347855 in 2021. Roberto Blanco Gómez proved integrality in Corollary 1.5 of his October 2026 Zenodo preprint (DOI 10.5281/zenodo.23426707). The preprint's positive-index convention is supplemented by the direct value a(0) = 1. TrureTuring PR #21261 records an independent proof, developed by its Codex CLI research and formalization contributors with verification by the orchestrator. Loning committed the Lean proof. TrureTuring PR #22343 records the prior written solution.",
+        "revision": "655e38ce100ee971192ebfd32d144579a944d0b9",
+        "sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368"
+      },
+      "state": "preparing",
+      "target_digest": "113412140d751f5c2eafff8abb4e69b652dde26a21e91f61d23cd83c19afc627"
+    }
+  }
 }
