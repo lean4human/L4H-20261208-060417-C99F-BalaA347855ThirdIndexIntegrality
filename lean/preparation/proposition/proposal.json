@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(n)=\\frac{(4n)!}{(2n)!\\,n!}\\,\\frac{\\Gamma(1+n/3)}{\\Gamma(1+4n/3)}",
+      "id": "factorial-ratio",
+      "lean_fragment": "    (Nat.factorial (4 * n) : ℝ) / ((Nat.factorial (2 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n      (Real.Gamma (1 + (n : ℝ) / 3) / Real.Gamma (1 + 4 * (n : ℝ) / 3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is \\(a(n)\\) an integer for every \\(n\\geq 0\\)?",
+      "id": "all-index-integrality",
+      "lean_fragment": "∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-655e38ce100ee971192ebfd32d144579a944d0b9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies the Gamma-defined ratio as a real value and asks for an integer witness for every natural index, including zero.",
+      "credit": "Peter Bala posed this conjecture in Some integer ratios of factorials (August 2016), p. 5, and recorded A347855 in 2021. Roberto Blanco Gómez gave the written proof in Corollary 1.5 (DOI 10.5281/zenodo.23426707). TrureTuring PR #21261 records the independent Lean proof, with the Lean deposit by Loning.",
+      "motivation": "Bala asked whether the known integrality at integer arguments of the base factorial ratio extends to the one-third grid.",
+      "statement": "For every nonnegative integer \\(n\\), define the real number\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\,\\frac{\\Gamma(1+n/3)}{\\Gamma(1+4n/3)}\n\\]\nIs \\(a(n)\\) an integer for every \\(n\\geq 0\\)?",
+      "title": "Bala’s integrality conjecture for the Gamma-defined sequence A347855"
+    },
+    "zh": {
+      "contribution": "Lean 按实数 Gamma 函数定义阶乘比，并要求每个自然数下标都有整数见证，包含零下标。",
+      "credit": "Peter Bala 在 2016 年 8 月的《Some integer ratios of factorials》第 5 页提出猜想，于 2021 年记入 OEIS A347855。Roberto Blanco Gómez 在推论 1.5 给出书面证明（DOI 10.5281/zenodo.23426707）。TrureTuring PR #21261 记录独立 Lean 证明，由 Loning 提交 Lean 文件。",
+      "motivation": "Bala 问基准阶乘比在整数下标上的整性，是否延伸到以三分之一为步长的所有非负下标。",
+      "statement": "对每个非负整数 \\(n\\)，定义实数\n\\[\na(n)=\\frac{(4n)!}{(2n)!\\,n!}\\,\\frac{\\Gamma(1+n/3)}{\\Gamma(1+4n/3)}\n\\]\n是否对所有 \\(n\\geq 0\\)，\\(a(n)\\) 都是整数？",
+      "title": "Bala 关于 Gamma 函数定义的 A347855 数列的整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-060417-C99F-BalaA347855ThirdIndexIntegrality",
+  "review_scope": {
+    "boundary_cases": "At n=0 the sequence is one. At n=3m the sequence is the ordinary integer factorial ratio A295431(m). The target also covers n=3m+1 and n=3m+2.",
+    "correspondence": {
+      "conclusion": "For every n there exists an integer whose real cast equals the source expression.",
+      "correspondence": "The cast is made after each natural factorial, while division by three and division of the factorial quantities are real. The manuscript, canonical Target.lean, and bilingual publication specify the same sequence and question.",
+      "definitions": "Set T=n/3 in the base factorial ratio. The factors at 12T, 6T and 3T give natural factorials at 4n, 2n and n. The factors at T and 4T give Gamma at 1+n/3 and 1+4n/3.",
+      "hypotheses": "n ranges over all nonnegative integers, with no further hypotheses.",
+      "reviewer": "site-review-KLBgjNcBCcPGbyYxJY7lQnXveQXRakTTGSBpkIvuPUg",
+      "scope": "Covers A347855 whole-sequence integrality. The A347854 half-index sequence, A347855 auxiliary ratios b(n) and c(n), the supercongruence, and algebraicity of the generating function have distinct conclusions.",
+      "source_statement": "Bala (August 2016), p. 5 final display, second sequence u(n/3) for u_n([12,1],[6,4,3]). The Gamma convention follows (2) on p. 1. A347855 revision 31 confirms the expression, question, index and authorship in %N, %C, %O and %A."
+    },
+    "dependencies": "Independent Lean 4.35.0 compilation used the frozen target and the exact upstream blobs at 6a75e45ffa17e072af804ba14016546336421869. Iff.rfl checks equality of the propositions after unfolding and the axiom check returns propext, Classical.choice and Quot.sound.",
+    "domains": "Natural indices, real quotients and real Gamma at positive arguments, integer witnesses.",
+    "nonvacuity": "The natural factorial and Gamma denominators are positive at every allowed index.",
+    "preparer": "site-publication-655e38ce100ee971192ebfd32d144579a944d0b9",
+    "reviewer": "site-review-KLBgjNcBCcPGbyYxJY7lQnXveQXRakTTGSBpkIvuPUg",
+    "source_sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368",
+    "target_digest": "113412140d751f5c2eafff8abb4e69b652dde26a21e91f61d23cd83c19afc627"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "Bala (2016), Page 5, the second ratio u(n/3) in the final display, for u_n([12,1],[6,4,3]). The Gamma convention is stated after (2) on p. 1. A347855, %N (defining ratio), %C (Gamma convention and whole-sequence integrality conjecture), %O (offset 0), and %A (Peter Bala, 17 September 2021).",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in 2016 and recorded it as OEIS A347855 in 2021. Roberto Blanco Gómez proved integrality in Corollary 1.5 of his October 2026 Zenodo preprint (DOI 10.5281/zenodo.23426707). The preprint's positive-index convention is supplemented by the direct value a(0) = 1. TrureTuring PR #21261 records an independent proof, developed by its Codex CLI research and formalization contributors with verification by the orchestrator. Loning committed the Lean proof. TrureTuring PR #22343 records the prior written solution.",
+    "revision": "655e38ce100ee971192ebfd32d144579a944d0b9",
+    "sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368"
+  },
+  "source_digest": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368",
+  "sources": {
+    "README.md": {
+      "sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℝ :=\n    (Nat.factorial (4 * n) : ℝ) / ((Nat.factorial (2 * n) : ℝ) * (Nat.factorial n : ℝ)) *\n      (Real.Gamma (1 + (n : ℝ) / 3) / Real.Gamma (1 + 4 * (n : ℝ) / 3))\n  ∀ n : ℕ, ∃ z : ℤ, (z : ℝ) = a n\n",
+    "state": "preparing",
+    "target_digest": "113412140d751f5c2eafff8abb4e69b652dde26a21e91f61d23cd83c19afc627"
+  },
+  "target_id": "proposition"
+}
