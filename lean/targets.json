@@ -24,6 +24,30 @@
           "value": "当下标是 3 的倍数时，公式化为已知的整数阶乘比。这条猜想将整性扩展到 Gamma 函数所定义数列的全部下标。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the sequence is one. At n=3m the sequence is the ordinary integer factorial ratio A295431(m). The target also covers n=3m+1 and n=3m+2.",
+        "correspondence": {
+          "conclusion": "For every n there exists an integer whose real cast equals the source expression.",
+          "correspondence": "The cast is made after each natural factorial, while division by three and division of the factorial quantities are real. The manuscript, canonical Target.lean, and bilingual publication specify the same sequence and question.",
+          "definitions": "Set T=n/3 in the base factorial ratio. The factors at 12T, 6T and 3T give natural factorials at 4n, 2n and n. The factors at T and 4T give Gamma at 1+n/3 and 1+4n/3.",
+          "hypotheses": "n ranges over all nonnegative integers, with no further hypotheses.",
+          "reviewer": "site-review-KLBgjNcBCcPGbyYxJY7lQnXveQXRakTTGSBpkIvuPUg",
+          "scope": "Covers A347855 whole-sequence integrality. The A347854 half-index sequence, A347855 auxiliary ratios b(n) and c(n), the supercongruence, and algebraicity of the generating function have distinct conclusions.",
+          "source_statement": "Bala (August 2016), p. 5 final display, second sequence u(n/3) for u_n([12,1],[6,4,3]). The Gamma convention follows (2) on p. 1. A347855 revision 31 confirms the expression, question, index and authorship in %N, %C, %O and %A."
+        },
+        "dependencies": "Independent Lean 4.35.0 compilation used the frozen target and the exact upstream blobs at 6a75e45ffa17e072af804ba14016546336421869. Iff.rfl checks equality of the propositions after unfolding and the axiom check returns propext, Classical.choice and Quot.sound.",
+        "domains": "Natural indices, real quotients and real Gamma at positive arguments, integer witnesses.",
+        "evidence": {
+          "audit_sha256": "068f8390f587d5aff5d1a8541e0905c5732e018c97ea0fab9af77f68d618d4fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ea63a2f77bd9e1839f38fe72196765106c9fb67b0493dc6da2f5823c59923bf"
+        },
+        "nonvacuity": "The natural factorial and Gamma denominators are positive at every allowed index.",
+        "preparer": "site-publication-655e38ce100ee971192ebfd32d144579a944d0b9",
+        "reviewer": "site-review-KLBgjNcBCcPGbyYxJY7lQnXveQXRakTTGSBpkIvuPUg",
+        "source_sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368",
+        "target_digest": "113412140d751f5c2eafff8abb4e69b652dde26a21e91f61d23cd83c19afc627"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "655e38ce100ee971192ebfd32d144579a944d0b9",
         "sha256": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "113412140d751f5c2eafff8abb4e69b652dde26a21e91f61d23cd83c19afc627"
     }
   }

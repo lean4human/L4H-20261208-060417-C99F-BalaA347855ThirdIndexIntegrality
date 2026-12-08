@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero each factorial equals one and both Gamma evaluations are Gamma(1)=1.",
+      "clause": "factorial-ratio",
+      "conclusion": "The real product in Lean represents the exact Gamma-defined OEIS sequence.",
+      "definitions": "Substitution T=n/3 into (12T)! T! / ((6T)!(4T)!(3T)!) gives the two displayed quotients. The natural factorials agree with Gamma at positive integer arguments.",
+      "dependencies": "Bala p. 5 final display and the convention after (2) on p. 1. OEIS A347855 revision 31, %N and %C.",
+      "hypotheses": "Both Gamma arguments are at least one because n is nonnegative.",
+      "nonvacuity": "The denominator factors are strictly positive on the full index range.",
+      "quantifiers": "The local definition assigns a real number to every natural index n.",
+      "scope_and_credit": "This is the one-third substitution Peter Bala posed in August 2016. The paper gives the one-half substitution in the adjacent display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero term has witness one. All three residue classes modulo three occur in the quantifier.",
+      "clause": "all-index-integrality",
+      "conclusion": "An integer casts to a(n) for each n.",
+      "definitions": "Integrality means membership in the image of the integer cast into the reals.",
+      "dependencies": "Bala p. 5, OEIS %C and %O, and the exact Lean declaration at 6a75e45ffa17e072af804ba14016546336421869.",
+      "hypotheses": "The target has the full nonnegative index range stated by Bala and the zero offset recorded by OEIS.",
+      "nonvacuity": "The fixed upstream result constructs witnesses for the divisible and nondivisible branches. The local Lean check specializes the sequence at zero.",
+      "quantifiers": "Every natural n has its own integer witness z.",
+      "scope_and_credit": "Bala posed the conjecture. Blanco Gómez Corollary 1.5 later proved it for positive indices under the convention of (1), with zero following from the definition. The separate Lean proof was deposited by Loning.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ea63a2f77bd9e1839f38fe72196765106c9fb67b0493dc6da2f5823c59923bf",
+  "repository": "lean4human/L4H-20261208-060417-C99F-BalaA347855ThirdIndexIntegrality",
+  "reviewer_operation": "site-review-KLBgjNcBCcPGbyYxJY7lQnXveQXRakTTGSBpkIvuPUg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Bala’s final p. 5 display and the following integrality sentence specify u(n/3) for every n ≥ 0. The Gamma convention from p. 1 gives exactly the factorial and Gamma factors in the frozen manuscript and Lean target. The expressible integer witness preserves the question at every index and the zero value is one. Blanco Gómez’s Corollary 1.5 and Table 1 identify the subsequent written proof. The pinned TrureTuring declaration proves the positive proposition at every natural index. The same-source auxiliary, supercongruence and generating-function statements are separate questions.",
+  "source_digest": "2af719b7c14d0e314a8b1d1e18245603791086085f7b1bf4fcc36e50b80d6368",
+  "target_id": "proposition"
+}
